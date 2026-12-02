@@ -1,0 +1,157 @@
+abs("self_service_device_idl").select();
+schema("usl_rdm_idl_spark_snp").select();
+
+target("addr", "", rows(table("addr")),historyNone(), staticWhere("1=1"))
+    .mapping("src_txt", get"[src_txt]"))
+    .mapping("idx_num", get"[idx_num]"))
+    .mapping("@rus_fed_subj", get"[@rus_fed_subj]"))
+    .mapping("@fias_rgn_type", get"[@fias_rgn_type]"))
+    .mapping("reg_addr_name", get"[reg_addr_name]"))
+    .mapping("district_name", get"[district_name]"))
+    .mapping("@fias_district_type", get"[@fias_district_type]"))
+    .mapping("city_name", get"[city_name]"))
+    .mapping("@fias_city_type", get"[@fias_city_type]"))
+    .mapping("locty_name", get"[locty_name]"))
+    .mapping("@fias_locty_type", get"[@fias_locty_type]"))
+    .mapping("street_name", get"[street_name]"))
+    .mapping("@fias_street_type", get"[@fias_street_type]"))
+    .mapping("kladr_code", get"[kladr_code]"))
+    .mapping("fias_code", get"[fias_code]"))
+    .mapping("@okato2", get"[@okato2]"))
+    .mapping("addr@oktmo2", get"[addr@oktmo2]"))
+    .mapping("@cntry", get"[@cntry]"));
+
+target("addr_place", "", rows(table("addr_place")),historyNone(), staticWhere("1=1"))
+    .mapping("addr_place@addr", get"[addr_place@addr]"))
+    .mapping("addr_place_access_for_disable_flag", get"[addr_place_access_for_disable_flag]"))
+    .mapping("addr_place_name", get"[addr_place_name]"))
+    .mapping("addr_place_public_flag", get"[addr_place_public_flag]"))
+    .mapping("addr_place_div_flag", get"[addr_place_div_flag]"))
+    .mapping("addr_place_stock_flag", get"[addr_place_stock_flag]"));
+
+schema("usl_rdm_idl_spark_snp").select();
+
+target("div", "", rows(table("chg_div")),historyNone(), staticWhere("1=1"))
+    .mapping("code", get"[code]"))
+    .mapping("div_name", get"[div_name]"))
+    .mapping("parent@div", get"[parent@div]"))
+    .mapping("legal@addr", get"[legal@addr]"))
+    .mapping("fact@addr", get"[fact@addr]"));
+
+target("geo_point&addr", "", rows(table("chg_geo_point&addr")),historyNone(), staticWhere("1=1"))
+    .mapping("@geo_point", get"[@geo_point]"))
+    .mapping("@addr", get"[@addr]"));
+
+target("geo_point", "", rows(table("chg_geo_point")),historyNone(), staticWhere("1=1"))
+    .mapping("latitude_val", get"[latitude_val]"))
+    .mapping("longitude_val", get"[longitude_val]"));
+
+target("self_service_device&currency", "", rows(table("chg_self_service_device&currency")),historyNone(), staticWhere("1=1"))
+    .mapping("@self_service_device", get"[@self_service_device]"))
+    .mapping("@crncy>okv", get"[@crncy>okv]"));
+
+target("self_service_device", "", rows(table("chg_self_service_device")),historyNone(), staticWhere("1=1"))
+    .mapping("self_service_device_num", get"[self_service_device_num]"))
+    .mapping("self_service_device_iinventory_num", get"[self_service_device_iinventory_num]"))
+    .mapping("self_service_device_serial_num", get"[self_service_device_serial_num]"))
+    .mapping("network_addr_val", get"[network_addr_val]"))
+    .mapping("software_version_txt", get"[software_version_txt]"))
+    .mapping("mcc_code", get"[mcc_code]"))
+    .mapping("merchant_num", get"[merchant_num]"))
+    .mapping("block_flag", get"[block_flag]"))
+    .mapping("cashless_pay_flag", get"[cashless_pay_flag]"))
+    .mapping("barcode_reader_flag", get"[barcode_reader_flag]"))
+    .mapping("audio_out_flag", get"[audio_out_flag]"))
+    .mapping("nfc_flag", get"[nfc_flag]"))
+    .mapping("reg_dttm", get"[reg_dttm]"))
+    .mapping("owner_name", get"[owner_name]"))
+    .mapping("status@self_service_device_status", get"[status@self_service_device_status]"))
+    .mapping("condition@self_service_device_condition", get"[condition@self_service_device_condition]"))
+    .mapping("model@self_service_device_model", get"[model@self_service_device_model]"))
+    .mapping("self_service_device_place_access_interval_schedule_client_txt", get"[self_service_device_place_access_interval_schedule_client_txt]"))
+    .mapping("self_service_device_place_access_interval_schedule_inkas_txt", get"[self_service_device_place_access_interval_schedule_inkas_txt]"))
+    .mapping("self_service_device_place_access_interval_schedule_flm_txt", get"[self_service_device_place_access_interval_schedule_flm_txt]"))
+    .mapping("self_service_device_place_access_interval_schedule_slm_txt", get"[self_service_device_place_access_interval_schedule_slm_txt]"))
+    .mapping("div_owner_id@div", get"[div_owner_id@div]"))
+    .mapping("div_place_id@div", get"[div_place_id@div]"))
+    .mapping("self_collection_flag", get"[self_collection_flag]"))
+    .mapping("self_service_device_button_screen_flag", get"[self_service_device_button_screen_flag]"))
+    .mapping("cash_accept_module_active_flag", get"[cash_accept_module_active_flag]"))
+    .mapping("self_service_device_touch_screen_flag", get"[self_service_device_touch_screen_flag]"))
+    .mapping("self_service_device@addr_place", get"[self_service_device@addr_place]"))
+    .mapping("self_service_device_portable_flag", get"[self_service_device_portable_flag]"));
+
+target("self_service_device_condition", "", rows(table("chg_self_service_device_condition")),historyNone(), staticWhere("1=1"))
+    .mapping("self_service_device_condition_code", get"[self_service_device_condition_code]"))
+    .mapping("self_service_device_condition_name", get"[self_service_device_condition_name]"))
+    .mapping("self_service_device_condition_desc_txt", get"[self_service_device_condition_desc_txt]"));
+
+target("self_service_device_model", "", rows(table("chg_self_service_device_model")),historyNone(), staticWhere("1=1"))
+    .mapping("manufacturer_name", get"[manufacturer_name]"))
+    .mapping("model_name", get"[model_name]"))
+    .mapping("cashin_flag", get"[cashin_flag]"))
+    .mapping("cashrecycling_flag", get"[cashrecycling_flag]"))
+    .mapping("type@self_service_device_type", get"[type@self_service_device_type]"))
+    .mapping("cashout_flag", get"[cashout_flag]"));
+
+target("self_service_device_status", "", rows(table("chg_self_service_device_status")),historyNone(), staticWhere("1=1"))
+    .mapping("self_service_device_status_code", get"[self_service_device_status_code]"))
+    .mapping("self_service_device_status_name", get"[self_service_device_status_name]"))
+    .mapping("self_service_device_status_desc_txt", get"[self_service_device_status_desc_txt]"));
+
+target("self_service_device_type", "", rows(table("chg_self_service_device_type")),historyNone(), staticWhere("1=1"))
+    .mapping("self_service_device_type_code", get"[self_service_device_type_code]"))
+    .mapping("self_service_device_type_name", get"[self_service_device_type_name]"));
+
+target("addr_placement", "", rows(table("chg_addr_placement")),historyNone(), staticWhere("1=1"))
+    .mapping("@addr", get"[@addr]"))
+    .mapping("@as_apartment_types", get"[@as_apartment_types]"))
+    .mapping("addr_placement_num", get"[addr_placement_num]"));
+
+target("addr_building", "", rows(table("chg_addr_building")),historyNone(), staticWhere("1=1"))
+    .mapping("@addr", get"[@addr]"))
+    .mapping("addr_building_num", get"[addr_building_num]"))
+    .mapping("@as_house_types", get"[@as_house_types]"));
+
+target("fias_city_type", "", rows(table("chg_fias_city_type")),historyNone(), staticWhere("1=1"))
+    .mapping("fias_city_type_code", get"[fias_city_type_code]"))
+    .mapping("fias_city_type_name", get"[fias_city_type_name]"));
+
+target("fias_district_type", "", rows(table("chg_fias_district_type")),historyNone(), staticWhere("1=1"))
+    .mapping("fias_district_type_code", get"[fias_district_type_code]"))
+    .mapping("fias_district_type_name", get"[fias_district_type_name]"));
+
+target("fias_locty_type", "", rows(table("chg_fias_locty_type")),historyNone(), staticWhere("1=1"))
+    .mapping("fias_locty_type_code", get"[fias_locty_type_code]"))
+    .mapping("fias_locty_type_name", get"[fias_locty_type_name]"));
+
+target("fias_rgn_type", "", rows(table("chg_fias_rgn_type")),historyNone(), staticWhere("1=1"))
+    .mapping("fias_rgn_type_code", get"[fias_rgn_type_code]"))
+    .mapping("fias_rgn_type_name", get"[fias_rgn_type_name]"));
+
+target("fias_street_type", "", rows(table("chg_fias_street_type")),historyNone(), staticWhere("1=1"))
+    .mapping("fias_street_type_code", get"[fias_street_type_code]"))
+    .mapping("fias_street_type_name", get"[fias_street_type_name]"));
+
+target("as_house_types", "", rows(table("chg_as_house_types")),historyNone(), staticWhere("1=1"))
+    .mapping("as_house_types_code", get"[as_house_types_code]"))
+    .mapping("as_house_types_desc_txt", get"[as_house_types_desc_txt]"));
+
+target("as_apartment_types", "", rows(table("chg_as_apartment_types")),historyNone(), staticWhere("1=1"))
+    .mapping("as_apartment_types_code", get"[as_apartment_types_code]"))
+    .mapping("as_apartment_types_desc_txt", get"[as_apartment_types_desc_txt]"));
+
+target("rus_fed_subj", "", rows(table("chg_rus_fed_subj")),historyNone(), staticWhere("1=1"))
+    .mapping("rus_fed_subj_code", get"[rus_fed_subj_code]"));
+
+target("okato2", "", rows(table("chg_okato2")),historyNone(), staticWhere("1=1"))
+    .mapping("okato2_full_code", get"[okato2_full_code]"));
+
+target("cntry", "", rows(table("chg_cntry")),historyNone(), staticWhere("1=1"))
+    .mapping("digital_code", get"[digital_code]"));
+
+target("crncy", "", rows(table("chg_crncy")),historyNone(), staticWhere("1=1"))
+    .mapping("digital_code", get"[digital_code]"));
+
+target("trans", "", rows(table("chg_trans")),historyNone(), staticWhere("1=1"))
+    .mapping("self_service_device_num@self_service_device", get"[self_service_device_num@self_service_device]"));

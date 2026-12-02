@@ -1,0 +1,153 @@
+{ "TbPhDataset":
+[
+{
+"codeDataset": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL",
+"idProjectAreaPath": "USL"
+}
+
+,
+{
+"codeDataset": "INTEGRAL#SELF_SRV_DEVICES_IDL-DWSA_IDL",
+"idProjectAreaPath": "USL"
+},
+{
+"codeDataset": "INTEGRAL#SELF_SRV_DEVICES_IDL-RDM_IDL_SPARK",
+"idProjectAreaPath": "USL"
+},
+{
+"codeDataset": "INTEGRAL#SELF_SRV_DEVICES_IDL-SUBJ_IND_IDL",
+"idProjectAreaPath": "USL"
+},
+{
+"codeDataset": "INTEGRAL#SELF_SRV_DEVICES_IDL-VSPC_IDL",
+"idProjectAreaPath": "USL"
+}
+],
+
+"TbPhDatasetDatahabAsn":
+[
+{
+"idDatasetPath": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL",
+"idDatahabPath": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL"
+}
+,
+{
+"idDatasetPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-DWSA_IDL",
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-DWSA_IDL"
+},
+{
+"idDatasetPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-RDM_IDL_SPARK",
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-RDM_IDL_SPARK"
+},
+{
+"idDatasetPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-SUBJ_IND_IDL",
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-SUBJ_IND_IDL"
+},
+{
+"idDatasetPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-VSPC_IDL",
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-VSPC_IDL"
+}
+],
+
+"TbPhArqDatahab":
+[
+{
+"codeDatahab": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL",
+"descriptionDatahab": "IDL - Устройства самообслуживания (УС)"
+}
+,
+{
+"codeDatahab": "INTEGRAL#SELF_SRV_DEVICES_IDL-DWSA_IDL",
+"descriptionDatahab": "Интегральный датахаб между дата продуктами self_srv_devices_idl-dwsa_idl"
+},
+{
+"codeDatahab": "INTEGRAL#SELF_SRV_DEVICES_IDL-RDM_IDL_SPARK",
+"descriptionDatahab": "Интегральный датахаб между дата продуктами self_srv_devices_idl-rdm_idl_spark"
+},
+{
+"codeDatahab": "INTEGRAL#SELF_SRV_DEVICES_IDL-SUBJ_IND_IDL",
+"descriptionDatahab": "Интегральный датахаб между дата продуктами self_srv_devices_idl-subj_ind_idl"
+},
+{
+"codeDatahab": "INTEGRAL#SELF_SRV_DEVICES_IDL-VSPC_IDL",
+"descriptionDatahab": "Интегральный датахаб между дата продуктами self_srv_devices_idl-vspc_idl"
+} ,
+{
+"codeDatahab": "CAP/KERNEL/USL/DWSA_IDL",
+"descriptionDatahab": "Cоздание датахаба на ссылаемый дата продукт(на случай если ссылаемый дата продукт еще не создавал датахаб для себя)"
+},
+{
+"codeDatahab": "CAP/KERNEL/USL/RDM_IDL_SPARK",
+"descriptionDatahab": "Cоздание датахаба на ссылаемый дата продукт(на случай если ссылаемый дата продукт еще не создавал датахаб для себя)"
+},
+{
+"codeDatahab": "CAP/KERNEL/USL/SUBJ_IND_IDL",
+"descriptionDatahab": "Cоздание датахаба на ссылаемый дата продукт(на случай если ссылаемый дата продукт еще не создавал датахаб для себя)"
+},
+{
+"codeDatahab": "CAP/KERNEL/USL/VSPC_IDL",
+"descriptionDatahab": "Cоздание датахаба на ссылаемый дата продукт(на случай если ссылаемый дата продукт еще не создавал датахаб для себя)"
+}
+],
+"TbPhArqDatahabAsn":
+[
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-DWSA_IDL",
+"idDatahabChildPath": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL"
+},
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-DWSA_IDL",
+"idDatahabChildPath": "CAP/KERNEL/USL/DWSA_IDL"
+},
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-RDM_IDL_SPARK",
+"idDatahabChildPath": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL"
+},
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-RDM_IDL_SPARK",
+"idDatahabChildPath": "CAP/KERNEL/USL/RDM_IDL_SPARK"
+},
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-SUBJ_IND_IDL",
+"idDatahabChildPath": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL"
+},
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-SUBJ_IND_IDL",
+"idDatahabChildPath": "CAP/KERNEL/USL/SUBJ_IND_IDL"
+},
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-VSPC_IDL",
+"idDatahabChildPath": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL"
+},
+{      "asnType": "INTEGRAL",
+"idDatahabParentPath":"INTEGRAL#SELF_SRV_DEVICES_IDL-VSPC_IDL",
+"idDatahabChildPath": "CAP/KERNEL/USL/VSPC_IDL"
+}
+
+
+],
+"TbLgPhDhSubAsn":
+[
+{
+"idDatahabPath": "CAP/KERNEL/USL/SELF_SRV_DEVICES_IDL",
+"idSubjectAreaPath": "SELF_SRV_DEVICES"
+}
+,
+{
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-DWSA_IDL",
+"idSubjectAreaPath": "SELF_SRV_DEVICES"
+},
+{
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-RDM_IDL_SPARK",
+"idSubjectAreaPath": "SELF_SRV_DEVICES"
+},
+{
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-SUBJ_IND_IDL",
+"idSubjectAreaPath": "SELF_SRV_DEVICES"
+},
+{
+"idDatahabPath": "INTEGRAL#SELF_SRV_DEVICES_IDL-VSPC_IDL",
+"idSubjectAreaPath": "SELF_SRV_DEVICES"
+}
+]
+}
