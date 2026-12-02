@@ -1,0 +1,91 @@
+{
+  "version": "D-01.700.002",
+  "stand_name": "fess",
+  "build": "maven",
+  "block": "t",
+  "datamart_group": "idl",
+  "datamart_name": "self_srv_devices_idl",
+  "datamart_ansible_vars": "vars_all.yml",
+  "sq_pr_key": "self_srv_devices_idl_new",
+  "sq_pr_name": "self_srv_devices_idl_new",
+  "sq_scan_folder": "src",
+  "sq_binary_folder": "target",
+  "sq_options": "",
+  "sast_conf": "devsecops-config.yml",
+  "emails": "SLSNTWRKDE_ess@sberbank.ru TRuKarimullin@sberbank.ru",
+  "run_hive_script_sql": true,
+  "jira_task_release": "SSDVC-800",
+  "nexus3": {
+    "ci_it_service": "CI02619185",
+    "ci_as_fp": "CI04734130"
+  },
+  "maven": {
+    "pom_path": "pom.xml",
+    "set_path": "src/main/resources/devops/ci-settings.xml"
+  },
+
+  "ess": {
+    "meta": [
+      "usl/certification/cap_certification_usl.self_srv_devices_idl_v016_fw_3.5.4.json"
+    ],
+    "kkd-spod": [
+      "usl/certification/dq.self_srv_devices_idl.v017_fw_3.9.9.json"
+    ],
+    "well": "self_srv_devices"
+  },
+
+  "distrib_files": [
+    {
+      "source": "src/main/resources/ctl/*",
+      "destination": "ctl/"
+    },
+    {
+      "source": "src/main/resources/s2t/*",
+      "destination": "docs/s2t/"
+    },
+    {
+      "source": "src/main/resources/s2t/*",
+      "destination": "s2t/"
+    },
+    {
+      "source": "src/main/resources/docs/*",
+      "destination": "docs/"
+    },
+
+    {
+      "source": "src/main/resources/hdfs/*",
+      "destination": "hdfs/"
+    },
+    {
+      "source": "target/*-with-dependencies.jar",
+      "destination": "hdfs/lib/"
+    },
+    {
+      "source": "src/main/resources/usl/rrm/*",
+      "destination": "usl/rrm/"
+    },
+    {
+      "source": "src/main/resources/sql/*",
+      "destination": "sql/"
+    },
+    {
+      "source": "src/main/resources/usl/certification/*",
+      "destination": "usl/certification/"
+    },
+    {
+      "source": "src/main/resources/meta/*",
+      "destination": "meta/"
+    }
+  ],
+  "template_files": [
+    "sql/ddl/ddl.usl.self_srv_devices_idl.v016.model.9.4.0_fw_3.5.4.sql",
+    "sql/ddl/ddl.usl.self_srv_devices_idl.v016.model_stg.9.4.0_fw_3.5.4.sql",
+    "usl/certification/dq.self_srv_devices_idl.v017_fw_3.9.9.json"
+  ],
+  "workflow_to_run_scenario" : [
+    {
+      "step": "step-1",
+      "workflows": ["USL_SELF_SRV_DEVICES_IDL_INIT"]
+    }
+  ]
+}
