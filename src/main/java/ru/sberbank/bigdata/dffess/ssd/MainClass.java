@@ -109,7 +109,7 @@ public class MainClass {
             chgRusFedSubj.addPredecessors(chgAddr);
             chgSelfServiceDeviceFull.addPredecessors(chgSelfServiceDevice, chgSelfServiceDeviceTps);
             chgSelfServiceDeviceH.addPredecessors(chgSelfServiceDeviceTps);
-            chgTps.addPredecessors(chgCrncy, chgSelfServiceDeviceTps); // TODO
+            chgTps.addPredecessors(chgCrncy, chgSelfServiceDeviceTps);
             crncy.addPredecessors(chgCrncyDirty);
             fiasCityType.addPredecessors(chgFiasCityType);
             fiasDistrictType.addPredecessors(chgFiasDistrictType);
