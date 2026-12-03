@@ -32,37 +32,34 @@ public class AsHouseTypesHTransformation extends BaseTransformation {
     public void run() {
         // Дата загрузки этого шага.
         LoadDate.start();
-        try {
-            // В RT-FW чтение источников (read) и запись наборов (publish) идут по meta. chg_as_house_types_gold — наша промежуточная таблица в stg,
-            // в meta её нет, поэтому читаем её напрямую.
-            Dataset<Row> typesh = readTable(STG_SCHEMA, CHG_AS_HOUSE_TYPES_GOLD);
 
-            typesh = typesh.select(
-                lit(false).as(DELETED_FLAG),
-                lit(false).as(DIRTY_FLAG),
-                col("sid").as(AS_HOUSE_TYPES_H_AS_HOUSE_TYPES_DESC_TXT),
-                lit(SHORT_PRODUCT_CODE).as(AS_HOUSE_TYPES_H_AS_HOUSE_TYPES_DP_CODE),
-                // *_sid — натуральный ключ из источника; addSk отдаёт его в ССК и заменяет на суррогатный *_sk подчищая *_sid после себя.
-                col("sid").as(AS_HOUSE_TYPES_H_AS_HOUSE_TYPES_SID)
-            ).where(col("sid_gold").isNull()).distinct();
+        // В RT-FW чтение источников (read) и запись наборов (publish) идут по meta. chg_as_house_types_gold — наша промежуточная таблица в stg,
+        // в meta её нет, поэтому читаем её напрямую.
+        Dataset<Row> typesh = readTable(STG_SCHEMA, CHG_AS_HOUSE_TYPES_GOLD);
 
-            Dataset<Row> result = addSk(typesh, ASHOUSETYPESH, Collections.singletonList("@as_house_types"));
+        typesh = typesh.select(
+            lit(false).as(DELETED_FLAG),
+            lit(false).as(DIRTY_FLAG),
+            col("sid").as(AS_HOUSE_TYPES_H_AS_HOUSE_TYPES_DESC_TXT),
+            lit(SHORT_PRODUCT_CODE).as(AS_HOUSE_TYPES_H_AS_HOUSE_TYPES_DP_CODE),
+            // *_sid — натуральный ключ из источника; addSk отдаёт его в ССК и заменяет на суррогатный *_sk подчищая *_sid после себя.
+            col("sid").as(AS_HOUSE_TYPES_H_AS_HOUSE_TYPES_SID)
+        ).where(col("sid_gold").isNull()).distinct();
 
-            // Технические колонки (ctl_loading, ctl_validfrom и др.) — не наши: RT-FW выбрасывает их из входа и ставит сам.
-            // Даты версии — наши: публикатор требует их во входе. Заполняем их так же, как загрузчик ESSA-версии витрины:
-            // start_dt: INIT — 1900-01-01, INCR — день загрузки − 1; end_dt — 9999-12-31 в обоих режимах.
-            result = result
-                .withColumn(START_DT_FIELD_NAME, getApp().ctx().getLoadMode() == App.LoadMode.INCREMENT
-                                                 ? date_sub(lit(LoadDate.sqlDate()), 1)
-                                                 : lit(MINUS_INFINITY_DT).cast("date"))
-                .withColumn(END_DT_FIELD_NAME, lit(PLUS_INFINITY_DT).cast("date"));
+        Dataset<Row> result = addSk(typesh, ASHOUSETYPESH, Collections.singletonList("@as_house_types"));
 
-            // Просто вызвать publish нельзя даже с пропатченным RT-FW: до его патча публикатор молча выбросит колонку с другим типом.
-            // Поэтому сначала приводим и проверяем типы и ключи версии в своем собственном методе.
-            // Там же вдобавок публикуем статистики в CTL: помечаем набор изменённым, и по этой пометке RT-FW их публикует.
-            publishChecked(result);
-        } finally {
-            LoadDate.clear();
-        }
+        // Технические колонки (ctl_loading, ctl_validfrom и др.) — не наши: RT-FW выбрасывает их из входа и ставит сам.
+        // Даты версии — наши: публикатор требует их во входе. Заполняем их так же, как загрузчик ESSA-версии витрины:
+        // start_dt: INIT — 1900-01-01, INCR — день загрузки − 1; end_dt — 9999-12-31 в обоих режимах.
+        result = result
+            .withColumn(START_DT_FIELD_NAME, getApp().ctx().getLoadMode() == App.LoadMode.INCREMENT
+                                             ? date_sub(lit(LoadDate.sqlDate()), 1)
+                                             : lit(MINUS_INFINITY_DT).cast("date"))
+            .withColumn(END_DT_FIELD_NAME, lit(PLUS_INFINITY_DT).cast("date"));
+
+        // Просто вызвать publish нельзя даже с пропатченным RT-FW: до его патча публикатор молча выбросит колонку с другим типом.
+        // Поэтому сначала приводим и проверяем типы и ключи версии в своем собственном методе.
+        // Там же вдобавок публикуем статистики в CTL: помечаем набор изменённым, и по этой пометке RT-FW их публикует.
+        publishChecked(result);
     }
 }
