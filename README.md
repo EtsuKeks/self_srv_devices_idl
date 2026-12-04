@@ -28,18 +28,18 @@ RT-FW считает изменения по своим правилам. У е�
 - `ctl_validfrom` как в ESSA (`start_dt` на INIT для `HIST_MIX`, старый `ctl_validfrom` на `(U, U)` хабов) — `CompatHooks.enrichInit`, `HubCompatCalculator`;
 - проверка версий RT-FW, теневого `ProcessingStage` и параметров CTL на старте — `StartupSelfCheck`.
 
-## Принятые отличия от 4.0
+## Принятые отличия от 3.0
 
 - **Смена открытой версии со `start_dt >= D-1`** (повторный INCR за день, INIT+INCR в один день): ESSA молча снимала промежуточную версию и писала `(R, I) + (U, D)`; RT-FW пишет `(R, U) + (U, U)` (при том же PK) или `(R, D) + (U, I)` (при `start_dt > D-1`). Снимок совпадает.
-- **Унаследованные дубли (близнецы) в снимке 4.0:** остаётся одна строка на ключ — с максимальным `ctl_loading`, при равенстве по минимальному хэшу всей строки (`CompatSupport.onePerKey`); лишние дубли молча не переносятся.
-- **Полностью пустой вход не-SNP таблиц** (`HUB_DIFF`, `HIST_DIFF`, `HIST_MIX`): RT-FW выходит до расчёта, поэтому унаследованные дубли и будущие партиции очистятся на первой непустой загрузке. Для `HIST_SNP` и `HUB_SNP` пустой срез обрабатывается 1-в-1 с 4.0.
+- **Унаследованные дубли (близнецы) в снимке 3.0:** остаётся одна строка на ключ — с максимальным `ctl_loading`, при равенстве по минимальному хэшу всей строки (`CompatSupport.onePerKey`); лишние дубли молча не переносятся.
+- **Полностью пустой вход не-SNP таблиц** (`HUB_DIFF`, `HIST_DIFF`, `HIST_MIX`): RT-FW выходит до расчёта, поэтому унаследованные дубли и будущие партиции очистятся на первой непустой загрузке. Для `HIST_SNP` и `HUB_SNP` пустой срез обрабатывается 1-в-1 с 3.0.
 - **Строки с `NULL` в ключе версии** отбрасываются до публикации (требование RT-FW).
-- **Воскрешение ключа в `HUB_SNP`** (было `deleted_flag = true`, вернулся с `false`): в ESSA на откатной строке `(U, U)` в `diff` по ошибке ставилось `false`; в 5.0 сохраняется старое `true` из `snp` (`snp` и `(R, U)` совпадают 1-в-1).
+- **Воскрешение ключа в `HUB_SNP`** (было `deleted_flag = true`, вернулся с `false`): в ESSA на откатной строке `(U, U)` в `diff` по ошибке ставилось `false`; в 4.0 сохраняется старое `true` из `snp` (`snp` и `(R, U)` совпадают 1-в-1).
 - **Пошаговая публикация и повтор с тем же `ctl_loading`:** каждая таблица публикуется в своём шаге (`snp` → `diff`, без общего мувера в конце), холостых пар `(R, U) + (U, U)` у `PERIOD` нет, а при повторе с тем же `ctl_loading` с изменениями партиция `(ctl_loading, ctl_do)` в `diff` перезаписывается целиком, а не дописывается.
 
 ## Ресурсы (`src/main/resources`)
 
-- `meta/` — `metadata_usl_self_srv_devices_idl_v017_t01_fw_3.16.1.json`: заполнены `lineage` и `archiveProviderEntities`, исправлены база и колонки `archive_rdm`, синхронизированы `ndl_p_tps` и сущность `bserv`.
+- `meta/` — `metadata_usl_self_srv_devices_idl_v016_t01_fw_3.16.1.json`: заполнены `lineage` и `archiveProviderEntities`, исправлены база и колонки `archive_rdm`, синхронизированы `ndl_p_tps` и сущность `bserv`.
 - `hdfs/rtfw/` — `StartLauncher.sh` стартует `RtfwLauncher` вместо `MainClass` напрямую.
-- `ctl/` — `ctl_wait4replica_usl_self_srv_devices_idl_v017_fw_3.16.1.yaml`: потоки `USL_SELF_SRV_DEVICES_IDL` (INCR) и `USL_SELF_SRV_DEVICES_IDL_INIT`; параметры ESSA убраны.
-- остальное (`sql`, `usl`, `s2t`, `rrm`, `docs`, `devops`) — без изменений против 4.0.
+- `ctl/` — `ctl_wait4replica_usl_self_srv_devices_idl_v016_fw_3.16.1.yaml`: потоки `USL_SELF_SRV_DEVICES_IDL` (INCR) и `USL_SELF_SRV_DEVICES_IDL_INIT`; параметры ESSA убраны.
+- остальное (`sql`, `usl`, `s2t`, `rrm`, `docs`, `devops`) — без изменений против 3.0.
