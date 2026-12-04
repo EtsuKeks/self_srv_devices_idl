@@ -31,12 +31,10 @@ public final class SsdConstant {
         try {
             depth = Integer.parseInt(raw);
         } catch (NumberFormatException e) {
-            throw fail("Параметр " + PARAM_INCREMENT_DEPTH_DAYS + " = '" + raw
-                + "' должен быть целым числом >= 1", e);
+            throw fail("Параметр " + PARAM_INCREMENT_DEPTH_DAYS + " = '" + raw + "' должен быть целым числом >= 1", e);
         }
         if (depth < 1) {
-            throw fail("Параметр " + PARAM_INCREMENT_DEPTH_DAYS + " = " + depth
-                + " должен быть >= 1");
+            throw fail("Параметр " + PARAM_INCREMENT_DEPTH_DAYS + " = " + depth + " должен быть >= 1");
         }
         return depth;
     }
