@@ -4,7 +4,7 @@
   "cefss" : "CI04734130",
   "lineage" : [ {
     "providerProductAlias" : "archive_rdm",
-    "providerDatasetCode" : "unsi_sp_ssdvt_001.r_m_slfsrvdvctype_0001_self_service_device_type",
+    "providerDatasetCode" : "usl_self_srv_devices_idl_in.ebx_rep_m_slfsrvdvctype_0001_self_service_device_type",
     "consumerDatasetCode" : "self_service_device_type.hub"
   }, {
     "providerProductAlias" : "usl_dwsa_idl",
@@ -229,8 +229,8 @@
   } ],
   "archiveProviderEntities" : [ {
     "providerProductAlias" : "archive_rdm",
-    "providerDatasetCode" : "unsi_sp_ssdvt_001.r_m_slfsrvdvctype_0001_self_service_device_type",
-    "snpCtlEntityId" : 912080143,
+    "providerDatasetCode" : "usl_self_srv_devices_idl_in.ebx_rep_m_slfsrvdvctype_0001_self_service_device_type",
+    "snpCtlEntityId" : 953008917,
     "snpInLineageFlag" : true
   } ],
   "uslProviderEntities" : [ {
@@ -4982,11 +4982,11 @@
   }, {
     "alias" : "archive_rdm",
     "tables" : [ {
-      "databaseCode" : "unsi_sp_ssdvt_001",
+      "databaseCode" : "usl_self_srv_devices_idl_in_snp",
       "layer" : "SNP",
-      "tableCode" : "r_m_slfsrvdvctype_0001_self_service_device_type",
+      "tableCode" : "ebx_rep_m_slfsrvdvctype_0001_self_service_device_type",
       "datasets" : [ {
-        "datasetCode" : "unsi_sp_ssdvt_001.r_m_slfsrvdvctype_0001_self_service_device_type"
+        "datasetCode" : "usl_self_srv_devices_idl_in.ebx_rep_m_slfsrvdvctype_0001_self_service_device_type"
       } ],
       "historyType" : "NONE",
       "columns" : [ {
@@ -4996,7 +4996,7 @@
         "columnCode" : "ctl_loading",
         "dataType" : "BIGINT"
       }, {
-        "columnCode" : "name",
+        "columnCode" : "name00",
         "dataType" : "STRING"
       } ]
     } ],
