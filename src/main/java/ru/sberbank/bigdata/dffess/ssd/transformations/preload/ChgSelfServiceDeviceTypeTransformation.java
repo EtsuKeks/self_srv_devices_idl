@@ -26,10 +26,10 @@ public class ChgSelfServiceDeviceTypeTransformation extends BaseTransformation {
     public static String getPreselectSQL() {
         return "SELECT " +
             "ebx_rep_m_slfsrvdvctype_0001_self_service_device_type.code AS self_service_device_type_code, " +
-            "ebx_rep_m_slfsrvdvctype_0001_self_service_device_type.name AS self_service_device_type_name, " +
+            "ebx_rep_m_slfsrvdvctype_0001_self_service_device_type.name00 AS self_service_device_type_name, " +
             "ebx_rep_m_slfsrvdvctype_0001_self_service_device_type.code AS sid " +
             "FROM " +
-            "unsi_sp_ssdvt_001.r_m_slfsrvdvctype_0001_self_service_device_type AS ebx_rep_m_slfsrvdvctype_0001_self_service_device_type " +
+            "usl_self_srv_devices_idl_in_snp.ebx_rep_m_slfsrvdvctype_0001_self_service_device_type AS ebx_rep_m_slfsrvdvctype_0001_self_service_device_type " +
             "UNION " +
             "SELECT " +
             "self_service_device_type.self_service_device_type_code AS self_service_device_type_code, " +
