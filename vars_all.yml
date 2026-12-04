@@ -22,7 +22,7 @@ vars: &commonVars
 
   parallel_threads: 10
   debug_sk_off: ""
-  build_version: "D-01.606.012"
+  build_version: "D-01.606.013"
   devops_distributive_jar: "self_srv_devices_idl-{{ build_version }}-jar-with-dependencies.jar"
 
   logical_env_prefix_with_slash: ""
@@ -52,9 +52,6 @@ vars: &commonVars
   CTL_PROFILE_NAME_subj_ind_idl: "{{ CTL_PROFILE_NAME }}"
   CTL_PROFILE_NAME_vspc_idl: "{{ CTL_PROFILE_NAME }}"
 
-  # Параметры окна чтения транзакций chg_tps / trans (в RT-FW starting_business_date и max_increment_depth_days должны быть пустыми)
-  idl_increment_depth_days: "10"
-  idl_starting_business_date: "2019-06-01"
 
   rtfw_log_level: "INFO"
 

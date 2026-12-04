@@ -142,14 +142,6 @@ workflows:
             name: change_stat_override
             prior_value: ""
         - param:
-            # Глубина окна чтения транзакций chg_tps / trans на инкременте (дней) (не передаётся публикатору RT-FW)
-            name: idl_increment_depth_days
-            prior_value: "{{ idl_increment_depth_days }}"
-        - param:
-            # Начальная дата бизнес-истории транзакций chg_tps / trans (не передаётся публикатору RT-FW)
-            name: idl_starting_business_date
-            prior_value: "{{ idl_starting_business_date }}"
-        - param:
             # Значения параметров Spark, которые можно передать в командную строку spark-submit.
             name: spark_parameters
             prior_value: "{{ spark_parameters }}"
@@ -250,14 +242,6 @@ workflows:
             # Признак необходимости создавать difference data (то есть набор удалений и добавлений).
             name: init_diff_flag
             prior_value: "false"
-        - param:
-            # Глубина окна чтения транзакций chg_tps / trans на инкременте (дней) (не передаётся публикатору RT-FW)
-            name: idl_increment_depth_days
-            prior_value: "{{ idl_increment_depth_days }}"
-        - param:
-            # Начальная дата бизнес-истории транзакций chg_tps / trans (не передаётся публикатору RT-FW)
-            name: idl_starting_business_date
-            prior_value: "{{ idl_starting_business_date }}"
         - param:
             # Значения параметров Spark, которые можно передать в командную строку spark-submit.
             name: spark_parameters

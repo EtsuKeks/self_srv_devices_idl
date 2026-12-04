@@ -28,8 +28,8 @@ public class ChgTpsTransformation extends BaseTransformation {
         LoadDate.start();
         try {
             App.LoadMode loadMode = app.ctx().getLoadMode();
-            int maxIncrementDepthDays = SsdConstant.parseIncrementDepthDays(app);
-            String startingBusinessDate = SsdConstant.parseStartingBusinessDate(app);
+            int maxIncrementDepthDays = SsdConstant.parseIncrementDepthDays();
+            String startingBusinessDate = SsdConstant.parseStartingBusinessDate();
 
             app.log(new LogMessage("", LogType.TECH_INFO,
                 "Starting preselect for " + CODE + ": loadMode=" + loadMode

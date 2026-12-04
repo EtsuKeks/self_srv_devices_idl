@@ -28,7 +28,7 @@ public class TransTransformation extends BaseTransformation {
 
     @Override
     protected Integer cutDays() {
-        return SsdConstant.parseIncrementDepthDays(app);
+        return SsdConstant.parseIncrementDepthDays();
     }
 
     @Override

@@ -1,6 +1,6 @@
 package ru.sberbank.bigdata.dffess.ssd.constant;
 
-import ru.sberbank.bigdata.sl.rt.core.App;
+import org.apache.spark.sql.SparkSession;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -17,13 +17,13 @@ public final class SsdConstant {
     public static final String PARAM_STARTING_BUSINESS_DATE = "idl_starting_business_date";
 
     public static final int DEFAULT_INCREMENT_DEPTH_DAYS = 10;
-    public static final String DEFAULT_STARTING_BUSINESS_DATE = "2019-01-01";
+    public static final String DEFAULT_STARTING_BUSINESS_DATE = "2019-06-01";
 
     private SsdConstant() {
     }
 
-    public static int parseIncrementDepthDays(App app) {
-        String raw = trimOrEmpty(app.ctx().getProperty(PARAM_INCREMENT_DEPTH_DAYS, ""));
+    public static int parseIncrementDepthDays() {
+        String raw = readParam(PARAM_INCREMENT_DEPTH_DAYS);
         if (raw.isEmpty()) {
             return DEFAULT_INCREMENT_DEPTH_DAYS;
         }
@@ -31,28 +31,38 @@ public final class SsdConstant {
         try {
             depth = Integer.parseInt(raw);
         } catch (NumberFormatException e) {
-            throw fail("Параметр CTL " + PARAM_INCREMENT_DEPTH_DAYS + " = '" + raw
+            throw fail("Параметр " + PARAM_INCREMENT_DEPTH_DAYS + " = '" + raw
                 + "' должен быть целым числом >= 1", e);
         }
         if (depth < 1) {
-            throw fail("Параметр CTL " + PARAM_INCREMENT_DEPTH_DAYS + " = " + depth
+            throw fail("Параметр " + PARAM_INCREMENT_DEPTH_DAYS + " = " + depth
                 + " должен быть >= 1");
         }
         return depth;
     }
 
-    public static String parseStartingBusinessDate(App app) {
-        return parseIsoDateParam(app, PARAM_STARTING_BUSINESS_DATE, DEFAULT_STARTING_BUSINESS_DATE);
+    public static String parseStartingBusinessDate() {
+        return parseIsoDateParam(PARAM_STARTING_BUSINESS_DATE, DEFAULT_STARTING_BUSINESS_DATE);
     }
 
-    private static String parseIsoDateParam(App app, String paramName, String defaultValue) {
-        String raw = trimOrEmpty(app.ctx().getProperty(paramName, ""));
+    private static String parseIsoDateParam(String paramName, String defaultValue) {
+        String raw = readParam(paramName);
         String value = raw.isEmpty() ? defaultValue : raw;
         try {
             return LocalDate.parse(value).toString();
         } catch (DateTimeParseException e) {
-            throw fail("Параметр CTL " + paramName + " = '" + value + "' должен быть датой в формате yyyy-MM-dd", e);
+            throw fail("Параметр " + paramName + " = '" + value + "' должен быть датой в формате yyyy-MM-dd", e);
         }
+    }
+
+    private static String readParam(String paramName) {
+        if (SparkSession.getActiveSession().isDefined()) {
+            return trimOrEmpty(SparkSession.getActiveSession().get().conf().get("spark.app." + paramName, ""));
+        }
+        if (SparkSession.getDefaultSession().isDefined()) {
+            return trimOrEmpty(SparkSession.getDefaultSession().get().conf().get("spark.app." + paramName, ""));
+        }
+        return "";
     }
 
     private static String trimOrEmpty(String s) {
