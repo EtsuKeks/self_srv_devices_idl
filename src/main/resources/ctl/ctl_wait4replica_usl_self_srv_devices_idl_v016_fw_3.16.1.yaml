@@ -29,8 +29,8 @@ workflows:
         retryDelayMs: 10000
         entities:
           - entity:
-              # unsi_sp_ssdvt_001.r_m_slfsrvdvctype_0001_self_service_device_type SNP
-              id: 912080143
+              # usl_self_srv_devices_idl_in.ebx_rep_m_slfsrvdvctype_0001_self_service_device_type
+              id: 953008917
               statisticId: {{ archiveStat_FakeCardCode }}
               profile: "{{ archiveProfile_FakeCardCode }}"
               active: false
